@@ -1,70 +1,201 @@
-![Diabetes-Prediction — original abstract synthetic classification lab banner](assets/branding/banner.svg)
+<div align="center">
 
-# Diabetes-Prediction
+<img src="assets/branding/banner.svg" alt="Diabetes-Prediction — Synthetic Classification Lab" width="100%">
 
-**Learn classification. Not diagnosis.** Maintained by Brajesh Kumar.
+<h1>Diabetes-Prediction</h1>
 
-An independently authored educational binary classification lab demonstrating reproducible synthetic-data generation, missing-value preprocessing, stratified evaluation and model comparison. This is not a diabetes predictor, medical device, clinical risk calculator or health service. There are no personal-health inputs, actual patient rows or individual predictions.
+<strong>A reproducible machine learning laboratory for binary classification.</strong>
 
-[Documentation](docs/index.md) · [Methodology](docs/METHODOLOGY.md) · [Model and dataset card](docs/MODEL_CARD.md) · [Testing](docs/TESTING.md) · [Actions](https://github.com/brajesh31-dev/Diabetes-Prediction/actions)
+Learn classification. Not diagnosis.
 
-## Experiment design
+Python 3.11/3.12 · Scikit-learn · NumPy · HTML/CSS/JS · MIT
 
-| Property | Configuration |
+[Explore methodology](docs/METHODOLOGY.md) · [Quick start](docs/INSTALLATION.md) · [Documentation hub](docs/index.md) · [GitHub Actions](https://github.com/brajesh31-dev/Diabetes-Prediction/actions)
+
+</div>
+
+> **Educational scope:** the name reflects the topic of the source review. This independent implementation trains only on fictional abstract data. It does not diagnose diabetes, estimate personal health risk, accept health information or provide medical advice.
+
+---
+
+## 01 · Project overview
+
+Diabetes-Prediction is an independently authored demonstration of a complete supervised learning experiment, maintained by **Brajesh Kumar**. The focus is reproducible evaluation: generate a known artificial dataset, separate the holdout before any fitting, tune models inside training folds and publish only aggregate results.
+
+Unlike a typical prediction form, the static showcase lets visitors inspect model comparisons and confusion matrices without entering any data. There are no accounts, external prediction APIs, serialized estimators or clinical datasets.
+
+| 600 fictional examples | 6 abstract features | 4 classifiers | 5 training CV folds |
+|:---:|:---:|:---:|:---:|
+| 480 training | 120 holdout | Seed 31415 | 100% synthetic |
+
+## 02 · What makes the lab useful
+
+| Capability | Implementation |
 |---|---|
-| Data | 600 generated fictional rows, six abstract features |
-| Seed | 31415 |
-| Missing values | Independently masked, approximately 7% |
-| Holdout | Stratified 80/20 split (480 train, 120 test) |
-| Tuning | Five-fold stratified training-only grid search, F1 |
-| Preprocessing | Median imputation and scaling inside each fitted pipeline |
-| Comparison | Majority baseline, logistic regression, KNN, SVM |
-| Output | Aggregate metrics, class counts and confusion matrices only |
+| Reproducible generation | Seeded numerical features, artificial rule and missing-value mask |
+| Leakage-safe preprocessing | Median imputer and standard scaler inside sklearn Pipeline |
+| Stratified evaluation | Disjoint 80/20 split, preserving synthetic class proportions |
+| Training-only selection | Five-fold GridSearchCV using positive-class F1 |
+| Fair comparison protocol | Majority baseline, logistic regression, KNN and SVM |
+| Evaluation literacy | Accuracy, balanced accuracy, precision, recall, F1 and ROC-AUC |
+| Interactive showcase | Aggregate tables, model selection and confusion matrices |
+| Privacy by design | No personal inputs or record-level output; no estimator export |
+| Defensive publishing | Exact schema, eight-file artifact allowlist and source SHA |
+| Reproducible checks | Multi-version Python, Chromium and security workflows |
 
-All transforms are learned on training data within each fold. Model selection uses training CV before holdout evaluation. The fixed synthetic experiment is not externally validated and must not be used to infer clinical performance. No fitted model or record-level output is saved.
+## 03 · Verified experiment
 
-## Quick start
+![Synthetic classification accuracy comparison at checkpoint ad2f466](assets/branding/results.svg)
 
-Python 3.11 or 3.12 in a fresh virtual environment:
+The following results were observed in [CI run 48822646005](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/runs/48822646005) on commit [ad2f466](https://github.com/brajesh31-dev/Diabetes-Prediction/commit/ad2f4661ad05024d3fd6920cb37a267aa5be6bde). They describe only the fictional held-out examples.
+
+| Method | CV F1 | Accuracy | Precision | Recall | Test F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Majority baseline | 0.000 | 50.83% | 0.000 | 0.000 | 0.000 | 0.500 |
+| Logistic regression | 0.730 | 71.67% | 0.727 | 0.678 | 0.702 | 0.825 |
+| K-nearest neighbors | 0.733 | 65.00% | 0.673 | 0.559 | 0.611 | 0.802 |
+| **Support vector machine** | **0.770** | 74.17% | 0.741 | 0.729 | 0.735 | 0.834 |
+
+SVM was selected by training CV F1 before evaluating the holdout. Its synthetic confusion matrix:
+
+| Actual / predicted | Class 0 | Class 1 |
+|---|---:|---:|
+| Class 0 | 46 | 15 |
+| Class 1 | 16 | 43 |
+
+Neither class is a diagnosis. Results are historical, not a guarantee for later versions. See [metrics and interpretation](docs/METRICS.md) and [verified evidence](docs/VERIFICATION.md).
+
+## 04 · How the experiment works
+
+```mermaid
+flowchart TD
+ A[Seeded fictional fixture] --> B[Stratified split]
+ B --> C[480 training examples]
+ B --> D[120 untouched holdout examples]
+ C --> E[Five-fold training-only search]
+ E --> F[Impute - scale - fit inside each fold]
+ F --> G[Select by mean CV F1]
+ G --> H[Refit on training data]
+ H --> I[Aggregate holdout evaluation]
+ D --> I
+ I --> J[Validate exact aggregate schema]
+ J --> K[Static educational showcase]
+```
+
+The generator's known artificial rule is transparent, but no fitted feature-attribution or causal explanation is currently provided. The model-selection protocol does not use held-out results for tuning. See [explainability](docs/EXPLAINABILITY.md).
+
+## 05 · Technology stack
+
+| Layer | Tools |
+|---|---|
+| Numerical computing | NumPy |
+| Model training and evaluation | scikit-learn |
+| Runtime | Python 3.11 and 3.12 |
+| Public showcase | Semantic HTML, CSS, vanilla JavaScript |
+| Tests | unittest and Playwright Chromium |
+| Defensive checks | pip-audit, CodeQL, Gitleaks, Dependabot |
+| Static hosting | GitHub Pages workflow |
+
+## 06 · Get started locally
+
+```sh
+git clone https://github.com/brajesh31-dev/Diabetes-Prediction.git
+cd Diabetes-Prediction
+python -m venv .venv
+```
+
+Activate the environment for your operating system using the [installation guide](docs/INSTALLATION.md), then:
 
 ```sh
 python -m pip install -r requirements.txt
 python -m pip check
-python -m unittest discover -s tests -v
 python -m diabetes_lab.evaluation
+python -m unittest discover -s tests -v
+```
+
+No dataset download or model checkpoint is required.
+
+### Build the static showcase
+
+```sh
 python -m scripts.check_repository
 python -m scripts.build_site _site
 python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Open http://localhost:8000/. Choose a classifier to inspect its synthetic aggregate confusion matrix. The site has no input form, prediction endpoint, analytics or medical advice. Build into a new directory each time.
+Open http://localhost:8000/ and explore the aggregate comparison. Use a fresh destination for each build. The browser displays precomputed aggregates; it does not perform inference.
 
-## Architecture
+## 07 · Repository structure
 
 ```text
-Seeded fictional fixture -> stratified split -> training-only pipeline CV
-                         -> held-out aggregates -> strict schema
-                         -> eight-file static showcase
+Diabetes-Prediction/
+├── .github/             # workflows, update proposals and templates
+├── assets/branding/     # original banner, logo and results graphic
+├── diabetes_lab/        # synthetic fixture, pipelines and evaluation
+├── docs/                # complete technical documentation hub
+├── scripts/             # scope, static build and browser verification
+├── site/                # public HTML, CSS, JS and SEO source
+├── tests/               # regression and scope tests
+├── LICENSE              # MIT for independently authored materials
+├── THIRD_PARTY_NOTICES.md
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── SUPPORT.md
+├── GOVERNANCE.md
+├── MAINTAINERS.md
+├── CHANGELOG.md
+├── ROADMAP.md
+└── requirements.txt
 ```
 
-| Directory | Purpose |
+## 08 · Documentation center
+
+| Learn | Build | Verify |
+|---|---|---|
+| [Methodology](docs/METHODOLOGY.md) | [Installation](docs/INSTALLATION.md) | [Testing](docs/TESTING.md) |
+| [Model and dataset card](docs/MODEL_CARD.md) | [Usage](docs/USAGE.md) | [Verification](docs/VERIFICATION.md) |
+| [Metrics](docs/METRICS.md) | [Configuration](docs/CONFIGURATION.md) | [Accessibility](docs/ACCESSIBILITY.md) |
+| [Explainability](docs/EXPLAINABILITY.md) | [API reference](docs/API_REFERENCE.md) | [Privacy](docs/PRIVACY.md) |
+| [Provenance](docs/PROVENANCE.md) | [Architecture](docs/ARCHITECTURE.md) | [Workflows](docs/WORKFLOWS.md) |
+| [Branding](docs/BRANDING.md) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Release gates](docs/RELEASE.md) |
+
+[Full documentation index](docs/index.md)
+
+## 09 · Engineering quality
+
+The last verified baseline passed regression tests on Python 3.11 and 3.12, Chromium at desktop and mobile viewport sizes, repository path checks and aggregate artifact validation. The four required push workflows also passed at documentation checkpoint [ff016e1](https://github.com/brajesh31-dev/Diabetes-Prediction/commit/ff016e1c9bd1e78ae511d468c5fcdb53701ddc49).
+
+| Gate | Evidence |
 |---|---|
-| [diabetes_lab/](diabetes_lab/) | Generator, validation, preprocessing and evaluation |
-| [tests/](tests/) | Deterministic synthetic and scope regression tests |
-| [scripts/](scripts/) | Artifact builder, path guard, SARIF and browser checks |
-| [site/](site/) | Static HTML, CSS, JavaScript and SEO files |
-| [assets/branding/](assets/branding/) | Original vector artwork |
-| [docs/](docs/) | Technical guides, provenance, model card and release gates |
-| [.github/workflows/](.github/workflows/) | Regression, audit, scanning and Pages workflows |
+| Regression and browser CI | [48825471533](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/runs/48825471533) |
+| CodeQL | [48825471458](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/runs/48825471458) |
+| Resolved dependency audit | [48825471720](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/runs/48825471720) |
+| Redacted secret scan | [48825471440](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/runs/48825471440) |
 
-## Verification and deployment
+These links identify historical exact-SHA results. Current results are available in [Actions](https://github.com/brajesh31-dev/Diabetes-Prediction/actions). Automated scans do not guarantee absence of vulnerabilities or establish clinical validity.
 
-CI checks Python 3.11/3.12, schema rejection of row-level outputs and model weights, reproducibility, stratification, training-fitted preprocessing, metadata, internal links and a strict publication allowlist. Chromium checks the project subpath at desktop/mobile sizes, keyboard/touch selection, focus, aggregate results and zero unexpected outbound page requests. CodeQL, resolved dependency audits and redacted Git-history scanning provide defense in depth; consult Actions for actual exact-SHA results.
+## 10 · Deployment and release
 
-GitHub Pages is the intended static target. See [deployment](docs/DEPLOYMENT.md) for activation and exact-SHA live verification; do not treat staging as a live deployment.
+The manual [Pages workflow](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/workflows/pages.yml) publishes a strict eight-file artifact and verifies the live SHA in Chromium. The target URL is https://brajesh31-dev.github.io/Diabetes-Prediction/. Pages has been enabled, but live deployment of the current source commit is not yet confirmed. See [deployment instructions](docs/DEPLOYMENT.md) and [SEO](docs/SEO.md).
 
-## Provenance and limits
+No GitHub release or fitted model package has been published. The exact distribution tree and required notices must be reviewed before a tag or release.
 
-The supplied notebook, CSV and archive have no accompanying redistribution permission. They are excluded from the repository, Pages and any release. No records or weights derived from them are used. The banner and mark are original abstract illustrations, not measured data. The repository does not grant a license, and no clinical validation, hardware or real-world accuracy is asserted.
+## 11 · Community, citation and license
 
-[Provenance](docs/PROVENANCE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [SEO](docs/SEO.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Release gates](docs/RELEASE.md)
+- [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
+- [Security policy](SECURITY.md) · [Governance](GOVERNANCE.md) · [Maintainers](MAINTAINERS.md)
+- [Citation metadata](CITATION.cff) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+The independently authored software and documentation are licensed under [MIT](LICENSE). The supplied notebook, CSV, source-derived weights and uncleared materials are excluded and are not covered by this grant. External dependencies retain their respective terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+---
+
+<div align="center">
+
+<strong>Maintained by <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a></strong>
+
+Synthetic data. Transparent methodology. Reproducible evaluation.
+
+</div>
