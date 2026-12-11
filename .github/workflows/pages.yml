@@ -39,7 +39,7 @@ jobs:
       - run: python -m scripts.check_repository
       - run: python -m scripts.check_site
       - run: python -m scripts.build_site "$RUNNER_TEMP/synthetic-pages"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/synthetic-pages
   deploy:
