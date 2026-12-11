@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Diabetes-Prediction | Synthetic Classification Lab</title>
+<meta name="description" content="An educational machine learning showcase comparing classification methods using fictional generated data only. No medical predictions or personal inputs.">
+<meta name="author" content="Brajesh Kumar">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://brajesh31-dev.github.io/Diabetes-Prediction/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diabetes-Prediction | Synthetic Classification Lab">
+<meta property="og:description" content="Explore leakage-safe classification and evaluation using fictional generated data only.">
+<meta property="og:url" content="https://brajesh31-dev.github.io/Diabetes-Prediction/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="./"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Diabetes<span class="accent">-Prediction</span></span></a><nav aria-label="Main"><a href="#method">Method</a><a href="#comparison">Results</a><a href="#scope">Scope</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow">MACHINE LEARNING / EDUCATIONAL LAB</p><h1 id="hero-title">Learn classification.<br><span class="accent">Not diagnosis.</span></h1><p class="lead">Compare four classifiers on an independently generated fictional dataset. Explore preprocessing, training-only tuning and held-out evaluation.</p><p class="notice"><strong>Educational only.</strong> No patient data, personal inputs, clinical claims or individual predictions. The synthetic labels do not represent diabetes.</p><a class="action" href="#comparison">Explore aggregate results</a></div><aside class="panel overview" aria-label="Experiment overview"><p class="eyebrow">REPRODUCIBLE EXPERIMENT</p><div class="stat-grid"><div><strong id="samples">—</strong><span>Fictional rows</span></div><div><strong id="features">—</strong><span>Abstract features</span></div><div><strong id="train">—</strong><span>Training rows</span></div><div><strong id="test">—</strong><span>Holdout rows</span></div></div><p id="build-status" role="status" aria-live="polite">Loading synthetic evaluation…</p></aside></section>
+<section id="method" aria-labelledby="method-title"><p class="eyebrow">01 / METHODOLOGY</p><h2 id="method-title">Keep the holdout separate</h2><div class="steps"><article class="panel"><span>01</span><h3>Generate</h3><p>Six abstract features, a fictional rule and seeded missing values. No original records.</p></article><article class="panel"><span>02</span><h3>Split</h3><p>Stratified 80/20 split before fitting any learned transformation.</p></article><article class="panel"><span>03</span><h3>Tune</h3><p>Median imputation and scaling fitted within five stratified training folds.</p></article><article class="panel"><span>04</span><h3>Evaluate</h3><p>Choose by training CV F1; report held-out aggregate metrics for comparison.</p></article></div><div class="panel data-panel"><h3>Training missingness</h3><p>Counts are aggregate fictional missing entries, not patient measurements.</p><div id="missing"></div></div></section>
+<section id="comparison" aria-labelledby="comparison-title"><p class="eyebrow">02 / MODEL COMPARISON</p><h2 id="comparison-title">Compare methods, not people</h2><p>Model selection is based on training cross-validation F1, not the holdout leaderboard. Scores below describe only the generated experiment.</p><div class="panel"><p id="selection"></p><div class="table-wrap"><table><caption>Held-out classification metrics, synthetic labels only</caption><thead><tr><th scope="col">Method</th><th scope="col">CV F1</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">ROC-AUC</th></tr></thead><tbody id="results"></tbody></table></div></div><div class="panel detail"><h3>Inspect a classifier</h3><p>Choose a method to inspect its aggregate confusion matrix. No prediction is performed in the browser.</p><div id="models" role="group" aria-label="Choose classifier" class="model-buttons"></div><p id="model-status" role="status" aria-live="polite"></p><table class="matrix"><caption id="matrix-caption">Synthetic confusion matrix</caption><thead><tr><th scope="col">Actual / predicted</th><th scope="col">Class 0</th><th scope="col">Class 1</th></tr></thead><tbody><tr><th scope="row">Class 0</th><td id="m00">—</td><td id="m01">—</td></tr><tr><th scope="row">Class 1</th><td id="m10">—</td><td id="m11">—</td></tr></tbody></table><p class="muted">Class 0 and class 1 are artificial labels, not health outcomes.</p></div></section>
+<section id="scope"><p class="eyebrow">03 / LIMITATIONS</p><h2>What this does not establish</h2><div class="panel"><p>Results cannot establish clinical validity, diabetes prevalence, fairness for any population, medical accuracy or suitability for health decisions. No individual-level score is computed or accepted. The supplied notebook, CSV and derived weights are excluded. The model is trained only on generated data, and estimators are not exported.</p><p id="versions" class="muted"></p><p id="commit" class="muted"></p></div></section>
+</main><footer class="wrap"><p>Maintained by Brajesh Kumar · Synthetic-data educational showcase</p><a href="https://github.com/brajesh31-dev/Diabetes-Prediction">Repository and methodology</a></footer>
+</body></html>
