@@ -7,3 +7,7 @@ Required gates: exact main CI, CodeQL, dependency audit and secret scan; native 
 The original notebook, CSV, supplied archive, personal records and source-derived model weights must never be included. The new generator writes no data files and the build outputs aggregates only. Original self-contained geometric branding was authored for the showcase. No supplied or external imagery is used.
 
 The repository MIT grant does not itself publish a release. No release, tag or model package has been created. See [provenance](PROVENANCE.md) and [deployment](DEPLOYMENT.md).
+
+## Exact source archive verification
+
+The CI source-archives job requests GitHub's generated ZIP and tar.gz for the exact immutable commit SHA. It verifies the complete member inventory and byte-level SHA-256 matches against Git blobs, rejects nonregular entries and unknown paths, and requires the MIT notice and provenance files. The check does not extract archives or grant copyright clearance. It complements the independent-source provenance review. After choosing a tag pointing to the verified SHA, inspect the tag-specific generated archives before publishing; their outer directory names may differ. Do not publish if their contents differ from the inspected tree. See [draft release notes](RELEASE_NOTES.md).
