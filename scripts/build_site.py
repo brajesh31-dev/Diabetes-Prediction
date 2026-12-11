@@ -71,6 +71,13 @@ def build(output):
         target = output / destination
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original, target)
+    # Retain the license notice in the static copy without widening its allowlist.
+    notice = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    require(notice.startswith("MIT License\n") and "--" not in notice, "invalid HTML license notice")
+    index = output / "index.html"
+    html = index.read_text(encoding="utf-8")
+    index.write_text(html.replace("</head>", "<!--\n" + notice + "-->\n</head>", 1), encoding="utf-8")
+    require(notice in index.read_text(encoding="utf-8"), "license notice missing")
     metrics = evaluate()
     verify_aggregate(metrics)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")
