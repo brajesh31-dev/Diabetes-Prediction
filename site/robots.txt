@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /Diabetes-Prediction/
+Sitemap: https://brajesh31-dev.github.io/Diabetes-Prediction/sitemap.xml
