@@ -5,6 +5,7 @@
 - [Model and dataset card](MODEL_CARD.md)
 - [Architecture and API](ARCHITECTURE.md)
 - [Installation and tests](TESTING.md)
+- [Verification and dependency review](VERIFICATION.md)
 - [Deployment](DEPLOYMENT.md)
 - [SEO metadata](SEO.md)
 - [Release gates](RELEASE.md)
