@@ -1,0 +1,7 @@
+# Provenance and publication boundary
+
+The supplied Diabetes(1).zip was inspected locally. SHA-256: 426ec1b97a2c8b8b70831362b17a83a84cc4b52d5fa1b69833424e82d4b303e4. It contains a 40-cell Jupyter notebook named Diabetes Data Analysis.ipynb and diabetes.csv with 768 rows, plus the enclosing directory. No accompanying license or dataset provenance document was present. This does not establish the source author, data origin or permission to redistribute. Do not infer ownership from possession of the archive.
+
+The repository is a separately authored educational implementation, maintained by Brajesh Kumar. It uses independently generated fictional features and labels, not original rows, copied notebook code, fitted parameters or source-derived weights. The synthetic generator is not intended to model human physiology or disease prevalence. The name reflects the project topic, not a clinical capability.
+
+Never commit or deploy the supplied archive, notebook, CSV, any patient records, inferred personal-health data, source-derived trained weights or copied assets. No license is assigned to the supplied materials. No repository license has been added; rights for future redistribution of the new implementation must be confirmed before a release. Preserve all valid notices. The static demonstration may include only original authored files and synthetic aggregate evaluation metrics, not individual records or model files.
