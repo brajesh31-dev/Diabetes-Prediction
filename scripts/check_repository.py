@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://brajesh31-dev.github.io/Diabetes-Prediction/"
 ALLOWED_SUFFIXES = {".py", ".md", ".txt", ".yml", ".yaml", ".html", ".css", ".js", ".svg", ".xml"}
-ROOT_FILES = {".gitignore", "README.md", "ROADMAP.md", "requirements.txt", "SECURITY.md", "CONTRIBUTING.md", "CHANGELOG.md"}
+ROOT_FILES = {".gitignore", "README.md", "ROADMAP.md", "requirements.txt", "SECURITY.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "CITATION.cff", "GOVERNANCE.md", "MAINTAINERS.md"}
 ROOT_DIRS = {"diabetes_lab", "tests", "scripts", "site", "assets", "docs", ".github"}
 
 
