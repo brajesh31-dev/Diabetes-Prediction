@@ -27,6 +27,7 @@
 - [Deployment](DEPLOYMENT.md)
 - [SEO metadata](SEO.md)
 - [Release gates](RELEASE.md)
+- [Draft v0.1.0 release notes](RELEASE_NOTES.md)
 
 ## Community
 - [MIT license](../LICENSE)
