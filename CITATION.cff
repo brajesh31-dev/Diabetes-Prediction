@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this independently authored educational implementation, please cite the repository and exact commit."
+title: "Diabetes-Prediction: Synthetic Classification Lab"
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Brajesh
+repository-code: "https://github.com/brajesh31-dev/Diabetes-Prediction"
+license: MIT
+abstract: "Educational binary classification methods using independently generated fictional data and aggregate-only results. Not a medical prediction tool."
+keywords:
+  - machine learning
+  - synthetic data
+  - classification
+  - cross-validation
