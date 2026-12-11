@@ -180,7 +180,7 @@ These links identify historical exact-SHA results. Current results are available
 
 The manual [Pages workflow](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/workflows/pages.yml) publishes a strict eight-file artifact and verifies the live SHA in Chromium. The target URL is https://brajesh31-dev.github.io/Diabetes-Prediction/. Pages has been enabled, but live deployment of the current source commit is not yet confirmed. See [deployment instructions](docs/DEPLOYMENT.md) and [SEO](docs/SEO.md).
 
-No GitHub release or fitted model package has been published. The exact distribution tree and required notices must be reviewed before a tag or release.
+No GitHub release or fitted model package has been published. The CI archive gate inspects GitHub-generated ZIP and tar.gz files for the exact commit against the tracked Git tree. See [draft v0.1.0 release notes](docs/RELEASE_NOTES.md) and [release gates](docs/RELEASE.md) for the remaining publication checks.
 
 ## 11 · Community, citation and license
 
