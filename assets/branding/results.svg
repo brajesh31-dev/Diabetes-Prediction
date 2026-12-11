@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic holdout accuracy comparison</title><desc id="desc">Majority baseline 50.83%, logistic regression 71.67%, K-nearest neighbors 65%, support vector machine 74.17%. Fictional labels only.</desc>
+<rect width="1040" height="440" rx="24" fill="#0b1019"/>
+<text x="40" y="42" font-family="Arial,sans-serif" fill="#73e4ca" font-size="14" letter-spacing="2">EXPERIMENT 01 / VERIFIED SYNTHETIC CHECKPOINT</text>
+<text x="40" y="80" font-family="Arial,sans-serif" font-weight="bold" fill="#f2f6fa" font-size="27">Holdout accuracy</text>
+<text x="40" y="107" font-family="Arial,sans-serif" fill="#b9c7d5" font-size="16">120 fictional examples · not medical accuracy</text>
+<text x="40" y="153" font-family="Arial,sans-serif" fill="#f2f6fa" font-size="16">Majority baseline</text><rect x="285" y="133" width="580" height="26" rx="6" fill="#263547"/><rect x="285" y="133" width="294.81399999999996" height="26" rx="6" fill="#8797aa"/><text x="995" y="152" text-anchor="end" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#8797aa">50.83%</text>
+<text x="40" y="209" font-family="Arial,sans-serif" fill="#f2f6fa" font-size="16">Logistic regression</text><rect x="285" y="189" width="580" height="26" rx="6" fill="#263547"/><rect x="285" y="189" width="415.686" height="26" rx="6" fill="#73e4ca"/><text x="995" y="208" text-anchor="end" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#73e4ca">71.67%</text>
+<text x="40" y="265" font-family="Arial,sans-serif" fill="#f2f6fa" font-size="16">K-nearest neighbors</text><rect x="285" y="245" width="580" height="26" rx="6" fill="#263547"/><rect x="285" y="245" width="377" height="26" rx="6" fill="#92b7ef"/><text x="995" y="264" text-anchor="end" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#92b7ef">65.00%</text>
+<text x="40" y="321" font-family="Arial,sans-serif" fill="#f2f6fa" font-size="16">Support vector machine</text><rect x="285" y="301" width="580" height="26" rx="6" fill="#263547"/><rect x="285" y="301" width="430.186" height="26" rx="6" fill="#f8df91"/><text x="995" y="320" text-anchor="end" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#f8df91">74.17%</text>
+<line x1="40" x2="1000" y1="359" y2="359" stroke="#33475b"/>
+<text x="40" y="388" font-family="Arial,sans-serif" fill="#b9c7d5" font-size="14">SVM selected by training CV F1: 0.770159 · Holdout F1: 0.735043 · AUC: 0.834121</text>
+<text x="40" y="412" font-family="Arial,sans-serif" fill="#b9c7d5" font-size="13">Source checkpoint ad2f466 · CI 48822646005 · illustrative aggregate results only</text>
+</svg>
