@@ -1,10 +1,10 @@
 # GitHub Pages deployment
 
-Planned URL: https://brajesh31-dev.github.io/Diabetes-Prediction/
+Target URL: https://brajesh31-dev.github.io/Diabetes-Prediction/
 
 The only published output may be these eight files:
 
-- index.html
+- index.html (includes the repository MIT notice)
 - style.css
 - app.js
 - assets/logo.svg (original artwork)
@@ -22,6 +22,6 @@ The repository root must never be deployed. The supplied notebook, CSV, archive,
 3. Once all four required push workflows succeed on the exact main SHA, manually dispatch [Publish synthetic showcase](https://github.com/brajesh31-dev/Diabetes-Prediction/actions/workflows/pages.yml) on main. The build checks those workflow results, then runs local browser and artifact checks.
 4. Confirm deployment and live verification jobs succeed; check the build-info.json SHA. Only then apply the homepage URL and advertise live availability.
 
-The live verifier uses the fixed project URL, expected SHA, strict request allowlist and both Chromium viewport sizes. A passing local build does not establish live deployment. A future release requires a fresh exact-SHA check, rights confirmation and explicit publication authorization. The workflow creates no release.
+The live verifier uses the fixed project URL, expected SHA, strict request allowlist and both Chromium viewport sizes. A passing local build does not establish live deployment. A future release requires a fresh exact-SHA check, rights confirmation and explicit publication authorization. The workflow creates no release. Pages activation alone does not establish a successful deployment.
 
 The project's robots.txt is supplementary; the host-root crawler policy is controlled by github.io hosting, not this project subpath.
