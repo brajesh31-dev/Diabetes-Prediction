@@ -10,13 +10,24 @@ Learn classification. Not diagnosis.
 
 Python 3.11/3.12 · Scikit-learn · NumPy · HTML/CSS/JS · MIT
 
-[Explore methodology](docs/METHODOLOGY.md) · [Quick start](docs/INSTALLATION.md) · [Documentation hub](docs/index.md) · [GitHub Actions](https://github.com/brajesh31-dev/Diabetes-Prediction/actions)
+[📐 Explore methodology](docs/METHODOLOGY.md) · [🧪 Quick start](docs/INSTALLATION.md) · [📚 Documentation hub](docs/index.md) · [GitHub Actions](https://github.com/brajesh31-dev/Diabetes-Prediction/actions)
 
 </div>
 
 > **Educational scope:** the name reflects the topic of the source review. This independent implementation trains only on fictional abstract data. It does not diagnose diabetes, estimate personal health risk, accept health information or provide medical advice.
 
 ---
+
+## Contents
+
+- [Project overview](#01--project-overview)
+- [Verified experiment](#03--verified-experiment) and [interpretation checklist](docs/METRICS.md#record-a-reproducible-comparison)
+- [How the experiment works](#04--how-the-experiment-works)
+- [Get started locally](#06--get-started-locally)
+- [Documentation center](#08--documentation-center)
+- [Engineering quality](#09--engineering-quality)
+- [Deployment and release](#10--deployment-and-release)
+- [Community, citation and license](#11--community-citation-and-license)
 
 ## 01 · Project overview
 
